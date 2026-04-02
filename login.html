@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Nexus Elite</title>
+  <meta name="description" content="Sign in or create your Nexus Elite account to access exclusive membership content and benefits." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexus<span>◆</span></a>
+    <div style="font-size:0.85rem;color:var(--white-50);">Already have an account? <a href="#" id="switchToLogin" style="color:var(--gold);">Sign In</a></div>
+  </div>
+</nav>
+
+<section class="auth-page">
+  <div class="auth-card animate-fadeInUp">
+    <div class="auth-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-target="loginForm" id="loginTab">Sign In</button>
+      <button class="auth-tab" data-target="signupForm" id="signupTab">Create Account</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form class="auth-form active" id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" name="password" placeholder="••••••••" required />
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem;">
+        <a href="#" style="font-size:0.85rem;color:var(--gold);">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Sign In →</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button type="button" class="btn btn-outline btn-lg" style="width:100%;justify-content:center;" onclick="demoLogin()">
+        🚀 Log in as Demo User
+      </button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form class="auth-form" id="signupForm" novalidate>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" name="name" placeholder="John Doe" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" name="password" placeholder="Min. 8 characters" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Choose Your Plan</label>
+        <select class="form-input form-select" name="plan" id="planSelect">
+          <option value="basic">Basic — $9/month</option>
+          <option value="standard">Standard — $29/month</option>
+          <option value="premium" selected>Premium — $79/month ⭐ Most Popular</option>
+          <option value="elite">Elite — $149/month</option>
+        </select>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
+          <input type="checkbox" required style="margin-top:3px;accent-color:var(--gold);" />
+          <span style="font-size:0.85rem;color:var(--white-80);">I agree to the <a href="#" style="color:var(--gold);">Terms of Service</a> and <a href="#" style="color:var(--gold);">Privacy Policy</a></span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Create Account →</button>
+      <p style="text-align:center;font-size:0.8rem;color:var(--white-50);margin-top:1rem;">7-day free trial on Standard & Premium · No credit card required</p>
+    </form>
+
+    <div style="text-align:center;margin-top:1.5rem;display:flex;align-items:center;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+      <span style="font-size:0.8rem;color:var(--white-50);">🔒 256-bit SSL encrypted</span>
+      <span style="font-size:0.8rem;color:var(--white-50);">💳 Cancel anytime</span>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span class="toast-msg"></span></div>
+
+<script src="js/main.js"></script>
+<script>
+  // Pre-select plan from URL param
+  const urlParams = new URLSearchParams(window.location.search);
+  const plan = urlParams.get('plan');
+  if (plan) {
+    const sel = document.getElementById('planSelect');
+    if (sel) sel.value = plan;
+    // Also switch to signup tab
+    document.getElementById('signupTab').click();
+  }
+
+  // Switch to login from nav link
+  document.getElementById('switchToLogin')?.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('loginTab').click();
+  });
+
+  // Demo login
+  function demoLogin() {
+    const users = JSON.parse(localStorage.getItem('nexus_users') || '[]');
+    let demo = users.find(u => u.email === 'demo@nexuselite.com');
+    if (!demo) {
+      demo = { name: 'Demo User', email: 'demo@nexuselite.com', password: 'demo123', plan: 'premium', joined: new Date().toISOString() };
+      users.push(demo);
+      localStorage.setItem('nexus_users', JSON.stringify(users));
+    }
+    localStorage.setItem('nexus_user', JSON.stringify(demo));
+    showToast('Welcome, Demo User! Redirecting to dashboard... ✨');
+    setTimeout(() => window.location.href = 'dashboard.html', 1200);
+  }
+</script>
+</body>
+</html>

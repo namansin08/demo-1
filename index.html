@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Elite — Premium Membership Club</title>
+  <meta name="description" content="Join Nexus Elite and unlock exclusive content, VIP support, and premium benefits. Elevate your experience with our luxury membership plans." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexus<span>◆</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="features.html">Features</a>
+      <a href="plans.html">Membership</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-outline">Sign In</a>
+      <a href="plans.html" class="btn btn-primary">Join Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="plans.html">Membership</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Sign In</a>
+  <a href="plans.html" class="btn btn-primary btn-lg">Join Now →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge animate-fadeIn">
+        <span class="hero-badge-dot"></span>
+        Exclusive Membership Platform
+      </div>
+      <h1 class="animate-fadeInUp delay-1">
+        Unlock Your <span class="gradient-text">Elite</span><br/>Access Today
+      </h1>
+      <p class="animate-fadeInUp delay-2">
+        Join thousands of high-achievers who have elevated their journey with Nexus Elite. Gain exclusive access to premium content, expert guidance, and a community that pushes you further.
+      </p>
+      <div class="hero-cta animate-fadeInUp delay-3">
+        <a href="plans.html" class="btn btn-primary btn-lg">Join Now →</a>
+        <a href="features.html" class="btn btn-outline btn-lg">Explore Features</a>
+      </div>
+      <div class="hero-stats animate-fadeInUp delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-number">12K+</div>
+          <div class="hero-stat-label">Active Members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">500+</div>
+          <div class="hero-stat-label">Exclusive Resources</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">98%</div>
+          <div class="hero-stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Why Choose Nexus</span>
+      <h2>Benefits That Set<br/><span class="gradient-text">You Apart</span></h2>
+      <div class="gold-line"></div>
+      <p>Every detail of Nexus Elite is crafted to give you an unfair advantage in your field.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="glass-card benefit-card reveal">
+        <div class="benefit-icon">🎯</div>
+        <h3>Curated Content Library</h3>
+        <p>500+ premium resources, masterclasses, and guides curated by industry leaders — updated weekly.</p>
+      </div>
+      <div class="glass-card benefit-card reveal delay-1">
+        <div class="benefit-icon">⚡</div>
+        <h3>Priority Support</h3>
+        <p>Get answers in minutes, not days. Our dedicated support team is available 24/7 for Premium members.</p>
+      </div>
+      <div class="glass-card benefit-card reveal delay-2">
+        <div class="benefit-icon">🌐</div>
+        <h3>Global Community</h3>
+        <p>Connect with 12,000+ high-achievers worldwide. Network, collaborate, and grow together.</p>
+      </div>
+      <div class="glass-card benefit-card reveal delay-3">
+        <div class="benefit-icon">🔒</div>
+        <h3>Exclusive Access</h3>
+        <p>Members-only events, early product releases, and insider insights you won't find anywhere else.</p>
+      </div>
+      <div class="glass-card benefit-card reveal delay-4">
+        <div class="benefit-icon">📈</div>
+        <h3>Proven Results</h3>
+        <p>Members report an average 3x improvement in productivity and career growth within 90 days.</p>
+      </div>
+      <div class="glass-card benefit-card reveal delay-5">
+        <div class="benefit-icon">💎</div>
+        <h3>VIP Perks</h3>
+        <p>Elite members enjoy 1-on-1 consultations, personalized roadmaps, and special partner discounts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP OVERVIEW -->
+<section class="section" id="plans">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Membership Plans</span>
+      <h2>Choose Your <span class="gradient-text">Level</span></h2>
+      <div class="gold-line"></div>
+      <p>Flexible plans designed to grow with you. Start free, upgrade anytime.</p>
+    </div>
+
+    <!-- Pricing Toggle -->
+    <div class="pricing-toggle reveal">
+      <span class="toggle-label">Monthly</span>
+      <div class="toggle-switch" id="pricingToggle"><div class="toggle-knob"></div></div>
+      <span class="toggle-label">Yearly <span class="toggle-badge">Save 20%</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card reveal">
+        <div class="plan-name">Basic</div>
+        <div class="plan-desc">Perfect for getting started</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="basic">9</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Access to 50+ resources</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community forum access</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Monthly newsletter</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Priority support</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Live webinars</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> 1-on-1 consultations</div>
+        </div>
+        <a href="plans.html" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <!-- Standard -->
+      <div class="pricing-card reveal delay-1">
+        <div class="plan-name">Standard</div>
+        <div class="plan-desc">Great for serious learners</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="standard">29</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Access to 200+ resources</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community forum access</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Monthly newsletter</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Priority support</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Live webinars</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> 1-on-1 consultations</div>
+        </div>
+        <a href="plans.html" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <!-- Premium (Popular) -->
+      <div class="pricing-card popular reveal delay-2">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name" style="color:var(--gold)">Premium</div>
+        <div class="plan-desc">For driven professionals</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="premium">79</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Full content library (500+)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community + private channels</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Weekly newsletters</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> VIP 24/7 support</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Unlimited webinars</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Exclusive downloads</div>
+        </div>
+        <a href="plans.html" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started →</a>
+      </div>
+
+      <!-- Elite -->
+      <div class="pricing-card reveal delay-3">
+        <div class="plan-name">Elite</div>
+        <div class="plan-desc">The ultimate experience</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="elite">149</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Everything in Premium</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Monthly 1-on-1 consultation</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Personalized roadmap</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Partner discounts (30%+)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Annual in-person event</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Elite badge & recognition</div>
+        </div>
+        <a href="plans.html" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Testimonials</span>
+      <h2>Loved by <span class="gradient-text">Thousands</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="glass-card testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Nexus Elite completely transformed how I approach my business. The exclusive resources and community alone are worth 10x the price."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah Reynolds</div>
+            <div class="author-role">CEO, Apex Ventures · Premium Member</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card testimonial-card reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The 1-on-1 consultations in the Elite plan gave me clarity I couldn't find anywhere else. My income doubled within 6 months of joining."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Marcus Kim</div>
+            <div class="author-role">Founder, Digital Nomad Co · Elite Member</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card testimonial-card reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I was skeptical at first, but the ROI has been incredible. The network, the knowledge, the support — it's like having an unfair advantage."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AL</div>
+          <div>
+            <div class="author-name">Amanda Lee</div>
+            <div class="author-role">Creative Director · Standard Member</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">FAQ</span>
+      <h2>Common <span class="gradient-text">Questions</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">Can I cancel my membership anytime? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, absolutely. You can cancel your membership at any time with no questions asked. Your access continues until the end of your current billing period.</div></div>
+      </div>
+      <div class="faq-item reveal delay-1">
+        <button class="faq-question">Is there a free trial available? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We offer a 7-day free trial on the Standard and Premium plans. No credit card required to start your trial.</div></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <button class="faq-question">Can I switch between plans? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes! You can upgrade or downgrade your plan at any time from your dashboard. Upgrades take effect immediately, and downgrades apply at the next billing cycle.</div></div>
+      </div>
+      <div class="faq-item reveal delay-3">
+        <button class="faq-question">What payment methods do you accept? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We accept all major credit cards (Visa, Mastercard, Amex), PayPal, and bank transfers for annual plans. All payments are secured with 256-bit SSL encryption.</div></div>
+      </div>
+      <div class="faq-item reveal delay-4">
+        <button class="faq-question">Do you offer refunds? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We offer a 30-day money-back guarantee on all plans. If you're not completely satisfied, contact support and we'll issue a full refund — no questions asked.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2>We're Here<br/><span class="gradient-text">To Help</span></h2>
+      <div class="gold-line"></div>
+      <p>Have a question? Our team is available to assist you 24/7.</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto;">
+      <form class="glass-card" id="contactForm" style="padding:2.5rem;" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" name="fname" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" name="lname" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" name="email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-input form-select" name="subject">
+            <option value="">— Select a topic —</option>
+            <option>Membership inquiry</option>
+            <option>Technical support</option>
+            <option>Billing question</option>
+            <option>Partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input form-textarea" name="message" placeholder="How can we help you?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">Ready to Begin?</span>
+    <h2>Your Elite Journey<br/><span class="gradient-text">Starts Today</span></h2>
+    <p>Join 12,000+ members who have already elevated their lives with Nexus Elite. Limited seats available.</p>
+    <div class="cta-btns">
+      <a href="plans.html" class="btn btn-primary btn-lg">View All Plans →</a>
+      <a href="about.html" class="btn btn-outline btn-lg">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" style="padding:3rem 0;">
+  <div class="container">
+    <div style="text-align:center;max-width:520px;margin:0 auto;">
+      <span class="section-label">Newsletter</span>
+      <h3 style="margin-bottom:0.5rem;">Stay in the <span class="gradient-text">Inner Circle</span></h3>
+      <p style="margin-bottom:1.5rem;font-size:0.9rem;">Weekly insights, exclusive tips, and member-only offers — delivered to your inbox.</p>
+      <form id="newsletterForm" style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+        <input type="email" class="form-input" placeholder="Enter your email" style="max-width:300px;" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+        <p>The world's most exclusive membership platform. Join thousands of high-achievers and unlock your potential.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="Instagram">◎</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="plans.html">Pricing</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="login.html">Sign In</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Our Team</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nexus Elite. All rights reserved.</p>
+      <p>Crafted with ◆ for the ambitious.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <span class="toast-icon">✨</span>
+  <span class="toast-msg"></span>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

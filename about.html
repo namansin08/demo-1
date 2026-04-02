@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Nexus Elite</title>
+  <meta name="description" content="Learn about Nexus Elite — our story, mission, values, and the passionate team behind the world's most exclusive membership platform." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .story-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .story-text h2 { margin-bottom: 1.5rem; }
+    .story-text p { margin-bottom: 1.2rem; }
+    .story-visual {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .story-logo {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 900;
+      position: relative;
+      z-index: 1;
+    }
+    .story-year {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+      margin-top: 0.5rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .value-card {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .value-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+    }
+    .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .value-card h4 { color: var(--gold); margin-bottom: 0.5rem; font-family: var(--font-sans); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .team-card {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .team-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-gold);
+    }
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--black);
+      margin: 0 auto 1.25rem;
+      border: 3px solid rgba(201,168,76,0.3);
+    }
+    .team-name { font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .team-role { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.75rem; }
+    .team-bio { font-size: 0.85rem; color: var(--white-50); }
+    .team-social { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+    .timeline { max-width: 700px; margin: 0 auto; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 3rem;
+      position: relative;
+      padding-right: calc(50% + 2rem);
+    }
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: calc(50% + 2rem);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 1.2rem;
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+    .timeline-content {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .timeline-year { font-size: 0.75rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+    .timeline-title { font-weight: 600; margin-bottom: 0.3rem; }
+    .timeline-desc { font-size: 0.85rem; color: var(--white-50); }
+    @media (max-width: 768px) {
+      .story-block { grid-template-columns: 1fr; gap: 2.5rem; }
+      .timeline::before { left: 16px; }
+      .timeline-item, .timeline-item:nth-child(even) { padding: 0 0 0 3rem; justify-content: flex-start; }
+      .timeline-dot { left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexus<span>◆</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="plans.html">Membership</a>
+      <a href="about.html" class="active">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-outline">Sign In</a>
+      <a href="plans.html" class="btn btn-primary">Join Now</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="plans.html">Membership</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Sign In</a>
+  <a href="plans.html" class="btn btn-primary btn-lg">Join Now →</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label animate-fadeIn">Our Story</span>
+    <h1 class="animate-fadeInUp delay-1">Built for the<br/><span class="gradient-text">Ambition</span> in You</h1>
+    <p class="animate-fadeInUp delay-2">We started Nexus Elite because we believed the world's best knowledge and network shouldn't be gated behind expensive conferences and exclusive circles.</p>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="section">
+  <div class="container">
+    <div class="story-block">
+      <div class="story-text reveal">
+        <span class="section-label">Our Origin</span>
+        <h2>From Frustration to <span class="gradient-text">Revolution</span></h2>
+        <p>In 2019, our founder James Crawford was a mid-level professional with big ambitions but limited access. The best mentors were hard to reach. The most valuable knowledge was locked behind five-figure masterminds. The best communities required knowing the right people.</p>
+        <p>So he built Nexus Elite — a platform where ambition and access meet. Today, Nexus Elite serves 12,000+ members across 80+ countries, providing world-class resources, connections, and coaching at a fraction of the traditional cost.</p>
+        <p style="color:var(--gold);font-style:italic;font-size:1.05rem;">"We didn't just build a membership platform. We built a movement."</p>
+        <p style="font-size:0.85rem;color:var(--white-50);">— James Crawford, Founder & CEO</p>
+      </div>
+      <div class="story-visual reveal delay-2">
+        <div class="story-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+        <div class="story-year">Est. 2019</div>
+        <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:relative;z-index:1;">
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--gold);">12K+</div>
+            <div style="font-size:0.8rem;color:var(--white-50);">Members</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--gold);">80+</div>
+            <div style="font-size:0.8rem;color:var(--white-50);">Countries</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--gold);">500+</div>
+            <div style="font-size:0.8rem;color:var(--white-50);">Resources</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--gold);">98%</div>
+            <div style="font-size:0.8rem;color:var(--white-50);">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Mission & Vision</span>
+      <h2>What We <span class="gradient-text">Stand For</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:0 auto;">
+      <div class="glass-card reveal" style="padding:2.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🎯</div>
+        <h3 style="color:var(--gold);margin-bottom:1rem;">Our Mission</h3>
+        <p>To democratize access to world-class knowledge, mentorship, and community — empowering every ambitious individual to reach their full potential, regardless of background.</p>
+      </div>
+      <div class="glass-card reveal delay-2" style="padding:2.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🌟</div>
+        <h3 style="color:var(--gold);margin-bottom:1rem;">Our Vision</h3>
+        <p>A world where your ambition — not your network or budget — determines your growth. We're building the infrastructure for the next generation of high-achievers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Values</span>
+      <h2>Principles We <span class="gradient-text">Live By</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">✨</div>
+        <h4>Excellence</h4>
+        <p style="font-size:0.85rem;">We hold ourselves and our content to the highest standard. Mediocrity has no place at Nexus.</p>
+      </div>
+      <div class="value-card reveal delay-1">
+        <div class="value-icon">🤝</div>
+        <h4>Integrity</h4>
+        <p style="font-size:0.85rem;">We are transparent, honest, and always put our members' growth above our own profit.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon">🚀</div>
+        <h4>Innovation</h4>
+        <p style="font-size:0.85rem;">We constantly evolve our platform based on member feedback and emerging best practices.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon">🌍</div>
+        <h4>Inclusivity</h4>
+        <p style="font-size:0.85rem;">Great ideas and talent know no borders. Our community celebrates diversity in all its forms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Journey</span>
+      <h2>From Idea to <span class="gradient-text">Movement</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-title">The Beginning</div>
+          <div class="timeline-desc">James Crawford launched Nexus with 200 founding members and a vision to democratize access to elite knowledge.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-title">Going Digital</div>
+          <div class="timeline-desc">Launched live webinar platform and grew to 2,000 members. Introduced the Premium plan with VIP support.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-title">Global Expansion</div>
+          <div class="timeline-desc">Expanded to 50+ countries. Launched the Elite coaching program and first annual in-person summit with 500 attendees.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-title">10K Members</div>
+          <div class="timeline-desc">Crossed 10,000 active members. Launched mobile app, expanded content library to 500+ resources.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-title">The Future</div>
+          <div class="timeline-desc">12,000+ members, 80+ countries, AI-powered personalization, and the world's best exclusive professional community.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Meet The Team</span>
+      <h2>The People Behind <span class="gradient-text">Nexus</span></h2>
+      <div class="gold-line"></div>
+      <p>Passionate, experienced, and obsessively focused on your growth.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">JC</div>
+        <div class="team-name">James Crawford</div>
+        <div class="team-role">Founder & CEO</div>
+        <div class="team-bio">Former McKinsey consultant turned entrepreneur. Built and sold 2 companies before starting Nexus. Passionate about democratizing access to elite knowledge.</div>
+        <div class="team-social">
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">𝕏</a>
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">in</a>
+        </div>
+      </div>
+      <div class="team-card reveal delay-1">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#6B8FE8,#4466CC);">SR</div>
+        <div class="team-name">Sophia Rodriguez</div>
+        <div class="team-role">Chief Content Officer</div>
+        <div class="team-bio">15 years in content strategy and education. Previously led content at LinkedIn Learning. Curates every resource in our library personally.</div>
+        <div class="team-social">
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">𝕏</a>
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">in</a>
+        </div>
+      </div>
+      <div class="team-card reveal delay-2">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#50C878,#2E8B57);">MK</div>
+        <div class="team-name">Marcus Kim</div>
+        <div class="team-role">Head of Community</div>
+        <div class="team-bio">Community builder with experience growing 3 online communities to 100K+ members. Believes connection is the most valuable form of wealth.</div>
+        <div class="team-social">
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">𝕏</a>
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">in</a>
+        </div>
+      </div>
+      <div class="team-card reveal delay-3">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#E86B8F,#CC4466);">AL</div>
+        <div class="team-name">Amanda Lee</div>
+        <div class="team-role">Lead Coach & Consultant</div>
+        <div class="team-bio">ICF-certified executive coach with 10 years of experience. Has coached 500+ executives and entrepreneurs to breakthrough results.</div>
+        <div class="team-social">
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">𝕏</a>
+          <a href="#" class="social-btn" style="width:32px;height:32px;font-size:0.75rem;">in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">Join Us</span>
+    <h2>Be Part of Our <span class="gradient-text">Story</span></h2>
+    <p>12,000 members and growing. Your chapter starts today.</p>
+    <div class="cta-btns">
+      <a href="plans.html" class="btn btn-primary btn-lg">View Plans →</a>
+      <a href="index.html#contact" class="btn btn-outline btn-lg">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+        <p>The world's most exclusive membership platform.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">◎</a><a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="features.html">Features</a></li><li><a href="plans.html">Pricing</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li><li><a href="login.html">Sign In</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="about.html#team">Our Team</a></li>
+        <li><a href="index.html#contact">Contact</a></li><li><a href="#">Blog</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Refund Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nexus Elite. All rights reserved.</p>
+      <p>Crafted with ◆ for the ambitious.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span class="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

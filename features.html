@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — Nexus Elite</title>
+  <meta name="description" content="Explore all features of Nexus Elite membership — content library, live webinars, VIP support, and exclusive tools for high-achievers." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .feature-section-alt { background: var(--dark); }
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--white-10);
+    }
+    .feature-block:last-child { border-bottom: none; }
+    .feature-block.reverse > *:first-child { order: 2; }
+    .feature-block.reverse > *:last-child { order: 1; }
+    .feature-visual {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      text-align: center;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    .feature-visual-icon { font-size: 4rem; position: relative; z-index: 1; }
+    .feature-visual-label { font-family: var(--font-serif); font-size: 1.1rem; color: var(--white-80); position: relative; z-index: 1; }
+    .feature-text h2 { margin-bottom: 1rem; font-size: 2rem; }
+    .feature-text p { margin-bottom: 2rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .feature-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--white-80);
+    }
+    .feature-list-dot {
+      width: 20px;
+      height: 20px;
+      background: rgba(201,168,76,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .icon-card {
+      background: var(--dark-2);
+      border: 1px solid var(--white-10);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .icon-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-gold);
+    }
+    .icon-card-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+    .icon-card-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .icon-card-desc { font-size: 0.8rem; color: var(--white-50); }
+    @media (max-width: 768px) {
+      .feature-block { grid-template-columns: 1fr; gap: 2rem; }
+      .feature-block.reverse > *:first-child { order: 0; }
+      .feature-block.reverse > *:last-child { order: 0; }
+      .icon-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .icon-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexus<span>◆</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="plans.html">Membership</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-outline">Sign In</a>
+      <a href="plans.html" class="btn btn-primary">Join Now</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="plans.html">Membership</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Sign In</a>
+  <a href="plans.html" class="btn btn-primary btn-lg">Join Now →</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label animate-fadeIn">Platform Features</span>
+    <h1 class="animate-fadeInUp delay-1">Everything You Need to<br/><span class="gradient-text">Excel</span></h1>
+    <p class="animate-fadeInUp delay-2">A powerful suite of tools, resources, and community features — designed to accelerate your growth at every level.</p>
+  </div>
+</section>
+
+<!-- ICON GRID -->
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="icon-grid">
+      <div class="icon-card reveal"><div class="icon-card-emoji">📚</div><div class="icon-card-title">Content Library</div><div class="icon-card-desc">500+ expert-crafted resources</div></div>
+      <div class="icon-card reveal delay-1"><div class="icon-card-emoji">🎥</div><div class="icon-card-title">Live Webinars</div><div class="icon-card-desc">Interactive sessions with experts</div></div>
+      <div class="icon-card reveal delay-2"><div class="icon-card-emoji">👥</div><div class="icon-card-title">Community</div><div class="icon-card-desc">12,000+ member network</div></div>
+      <div class="icon-card reveal delay-3"><div class="icon-card-emoji">🤝</div><div class="icon-card-title">1-on-1 Sessions</div><div class="icon-card-desc">Elite personalized coaching</div></div>
+      <div class="icon-card reveal delay-4"><div class="icon-card-emoji">⚡</div><div class="icon-card-title">VIP Support</div><div class="icon-card-desc">Priority help when you need it</div></div>
+      <div class="icon-card reveal delay-5"><div class="icon-card-emoji">🛠️</div><div class="icon-card-title">Exclusive Tools</div><div class="icon-card-desc">Members-only templates & software</div></div>
+      <div class="icon-card reveal"><div class="icon-card-emoji">📊</div><div class="icon-card-title">Progress Tracking</div><div class="icon-card-desc">Monitor your growth journey</div></div>
+      <div class="icon-card reveal delay-1"><div class="icon-card-emoji">🎁</div><div class="icon-card-title">Partner Perks</div><div class="icon-card-desc">30%+ off premium tools</div></div>
+      <div class="icon-card reveal delay-2"><div class="icon-card-emoji">🌐</div><div class="icon-card-title">Global Events</div><div class="icon-card-desc">In-person summits & meetups</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILED FEATURES -->
+<section class="section feature-section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Deep Dive</span>
+      <h2>Built for <span class="gradient-text">Real Results</span></h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="feature-block reveal">
+      <div class="feature-text">
+        <span class="section-label">Content & Learning</span>
+        <h2>World-Class <span class="gradient-text">Content Library</span></h2>
+        <p>Access 500+ hand-picked resources from industry leaders. Masterclasses, case studies, playbooks, and frameworks — all in one place, updated weekly.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Video masterclasses from top executives & founders</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Downloadable frameworks, templates, and toolkits</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Audio courses for learning on the go</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Real-world case studies with implementation guides</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>New content added every week</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-visual-icon">📚</div>
+        <div class="feature-visual-label">Content Library</div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;">
+          <span style="background:var(--white-10);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.75rem;">Video</span>
+          <span style="background:var(--white-10);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.75rem;">Audio</span>
+          <span style="background:rgba(201,168,76,0.2);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.75rem;color:var(--gold);">Templates</span>
+          <span style="background:var(--white-10);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.75rem;">Guides</span>
+          <span style="background:var(--white-10);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.75rem;">Courses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-block reverse reveal">
+      <div class="feature-text">
+        <span class="section-label">Live Sessions</span>
+        <h2>Interactive <span class="gradient-text">Webinars & Events</span></h2>
+        <p>Don't just read — learn live. Join expert-led webinars, Q&A sessions, and hot-seat coaching calls where you can ask questions in real time.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Weekly live webinars (Standard & above)</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Interactive Q&A with industry experts</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Replay library — never miss a session</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Workshop sessions for hands-on practice</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Annual live summit (Elite members)</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-visual-icon">🎥</div>
+        <div class="feature-visual-label">Live Webinars</div>
+        <div style="position:relative;z-index:1;background:var(--dark-3);border-radius:var(--radius);padding:1rem;width:100%;text-align:left;">
+          <div style="font-size:0.8rem;color:var(--gold);margin-bottom:0.5rem;">● LIVE NOW</div>
+          <div style="font-size:0.85rem;font-weight:600;">Scaling Your Business to 7-Figures</div>
+          <div style="font-size:0.75rem;color:var(--white-50);margin-top:0.25rem;">1,234 watching · 45 min remaining</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-block reveal">
+      <div class="feature-text">
+        <span class="section-label">Community</span>
+        <h2>Your <span class="gradient-text">Tribe of Winners</span></h2>
+        <p>Surround yourself with like-minded high-achievers. Our community is curated, moderated, and focused on real, meaningful growth.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Private discussion forums by topic</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Member directory — find your collaborators</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Weekly accountability challenges</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Private Slack channels (Premium & Elite)</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Peer review and feedback system</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-visual-icon">👥</div>
+        <div class="feature-visual-label">12,000+ Members</div>
+        <div style="display:flex;gap:-8px;position:relative;z-index:1;">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#A07830);border:2px solid var(--dark-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:var(--black);">SR</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#6B8FE8,#4466CC);border:2px solid var(--dark-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:var(--white);margin-left:-8px;">MK</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#E86B8F,#CC4466);border:2px solid var(--dark-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:var(--white);margin-left:-8px;">AL</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--dark-4);border:2px solid var(--dark-2);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--white-50);margin-left:-8px;">+12K</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-block reverse reveal">
+      <div class="feature-text">
+        <span class="section-label">Elite Coaching</span>
+        <h2>1-on-1 <span class="gradient-text">Consultations</span></h2>
+        <p>Elite members receive dedicated monthly coaching sessions with vetted industry experts. Get personalized guidance tailored to your specific goals.</p>
+        <div class="feature-list">
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Monthly 60-minute private coaching call</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Custom growth roadmap built for you</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Follow-up action plans & accountability</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Access to certified Nexus coaches</div>
+          <div class="feature-list-item"><span class="feature-list-dot">✓</span>Session recordings for your reference</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="feature-visual-icon">🤝</div>
+        <div class="feature-visual-label">1-on-1 Coaching</div>
+        <div style="position:relative;z-index:1;display:flex;flex-direction:column;gap:0.5rem;width:100%;">
+          <div style="background:var(--dark-3);border-radius:var(--radius);padding:0.75rem;font-size:0.8rem;border-left:3px solid var(--gold);">
+            <div style="font-weight:600;margin-bottom:0.2rem;">Your Next Session</div>
+            <div style="color:var(--white-50);">Tuesday, April 8 · 3:00 PM</div>
+          </div>
+          <div style="background:var(--dark-3);border-radius:var(--radius);padding:0.75rem;font-size:0.8rem;">
+            <div style="color:var(--gold);font-size:0.7rem;margin-bottom:0.2rem;">COMPLETED</div>
+            <div style="font-weight:600;">Q1 Growth Strategy Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Plan Comparison</span>
+      <h2>Find Your <span class="gradient-text">Perfect Fit</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="table-wrapper reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Basic</th>
+            <th>Standard</th>
+            <th style="color:var(--gold)">Premium ⭐</th>
+            <th>Elite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Content Library</td><td>50+</td><td>200+</td><td>500+</td><td>500+</td></tr>
+          <tr><td>Live Webinars</td><td class="cross">—</td><td>2/month</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Community Forum</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Private Channels</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Priority Support</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Templates & Tools</td><td>10</td><td>50</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>1-on-1 Coaching</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td>Monthly</td></tr>
+          <tr><td>Annual Summit</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr>
+            <td><strong>Price/month</strong></td>
+            <td><strong>$9</strong></td>
+            <td><strong>$29</strong></td>
+            <td style="color:var(--gold);font-weight:700;">$79</td>
+            <td><strong>$149</strong></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><a href="login.html?plan=basic" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">Get Basic</a></td>
+            <td><a href="login.html?plan=standard" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">Get Standard</a></td>
+            <td><a href="login.html?plan=premium" class="btn btn-primary" style="font-size:0.8rem;padding:0.5rem 1rem;">Get Premium</a></td>
+            <td><a href="login.html?plan=elite" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">Get Elite</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">Join Today</span>
+    <h2>Start Your <span class="gradient-text">Free Trial</span></h2>
+    <p>7 days free on Standard & Premium. No credit card required. Cancel anytime.</p>
+    <div class="cta-btns">
+      <a href="plans.html" class="btn btn-primary btn-lg">View Plans →</a>
+      <a href="login.html" class="btn btn-outline btn-lg">Create Account</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+        <p>The world's most exclusive membership platform.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">◎</a><a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="features.html">Features</a></li><li><a href="plans.html">Pricing</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li><li><a href="login.html">Sign In</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="about.html#team">Our Team</a></li>
+        <li><a href="index.html#contact">Contact</a></li><li><a href="#">Blog</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Refund Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nexus Elite. All rights reserved.</p>
+      <p>Crafted with ◆ for the ambitious.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span class="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

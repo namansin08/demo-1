@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Plans — Nexus Elite</title>
+  <meta name="description" content="Choose your Nexus Elite membership. From Basic to Elite, find the perfect plan to unlock exclusive content and premium benefits." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .guarantee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--white-5);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      padding: 1.2rem 2rem;
+      font-size: 0.9rem;
+      color: var(--white-80);
+    }
+    .guarantee-icon { font-size: 2rem; }
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--white-10);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--white-80);
+    }
+    .trust-icon { color: var(--gold); font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Nexus<span>◆</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="plans.html" class="active">Membership</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-outline">Sign In</a>
+      <a href="plans.html" class="btn btn-primary">Join Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="plans.html">Membership</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Sign In</a>
+  <a href="plans.html" class="btn btn-primary btn-lg">Join Now →</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label animate-fadeIn">Choose Your Plan</span>
+    <h1 class="animate-fadeInUp delay-1">Simple, <span class="gradient-text">Transparent</span> Pricing</h1>
+    <p class="animate-fadeInUp delay-2">No hidden fees. No surprises. Cancel anytime. Start with a 7-day free trial on Standard & Premium.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="pricing-toggle reveal">
+      <span class="toggle-label">Monthly</span>
+      <div class="toggle-switch" id="pricingToggle"><div class="toggle-knob"></div></div>
+      <span class="toggle-label">Yearly <span class="toggle-badge">Save 20%</span></span>
+    </div>
+
+    <div class="pricing-grid" style="max-width:1100px;margin:0 auto;">
+      <!-- Basic -->
+      <div class="pricing-card reveal">
+        <div class="plan-name">Basic</div>
+        <div class="plan-desc">Perfect for getting started</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="basic">9</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> 50+ curated resources</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community forum access</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Monthly newsletter</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Basic templates (10)</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Priority support</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Live webinars</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Private community</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> 1-on-1 sessions</div>
+        </div>
+        <a href="login.html?plan=basic" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Get Basic Plan</a>
+        <p style="text-align:center;font-size:0.75rem;color:var(--white-50);margin-top:0.75rem;">No credit card required</p>
+      </div>
+
+      <!-- Standard -->
+      <div class="pricing-card reveal delay-1">
+        <div class="plan-name">Standard</div>
+        <div class="plan-desc">Ideal for serious learners</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="standard">29</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> 200+ curated resources</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community forum access</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Weekly newsletter</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Premium templates (50)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Priority support (24h)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> 2 live webinars/month</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> Private community</div>
+          <div class="plan-feature"><span class="feature-cross">✕</span> 1-on-1 sessions</div>
+        </div>
+        <a href="login.html?plan=standard" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Start Free Trial</a>
+        <p style="text-align:center;font-size:0.75rem;color:var(--white-50);margin-top:0.75rem;">7-day free trial · No card needed</p>
+      </div>
+
+      <!-- Premium (Popular) -->
+      <div class="pricing-card popular reveal delay-2">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name" style="color:var(--gold)">Premium</div>
+        <div class="plan-desc">Best for driven professionals</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="premium">79</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Full library (500+ resources)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Community + private channels</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Daily newsletter + early access</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Unlimited templates</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> VIP support (4h response)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Unlimited live webinars</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Private members community</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Exclusive downloads & tools</div>
+        </div>
+        <a href="login.html?plan=premium" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial →</a>
+        <p style="text-align:center;font-size:0.75rem;color:var(--white-50);margin-top:0.75rem;">7-day free trial · Cancel anytime</p>
+      </div>
+
+      <!-- Elite -->
+      <div class="pricing-card reveal delay-3">
+        <div class="plan-name">Elite</div>
+        <div class="plan-desc">The ultimate growth engine</div>
+        <div class="plan-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" data-plan="elite">149</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="feature-check">✓</span> Everything in Premium</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Monthly 1-on-1 consultation (1h)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Personalized growth roadmap</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Partner discounts (30%+)</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Annual in-person summit</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Elite member badge</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Priority product feature requests</div>
+          <div class="plan-feature"><span class="feature-check">✓</span> Dedicated account manager</div>
+        </div>
+        <a href="login.html?plan=elite" class="btn btn-gold-outline" style="width:100%;justify-content:center;">Join Elite</a>
+        <p style="text-align:center;font-size:0.75rem;color:var(--white-50);margin-top:0.75rem;">Limited seats available</p>
+      </div>
+    </div>
+
+    <!-- Trust Signals -->
+    <div class="trust-strip reveal" style="margin-top:4rem;">
+      <div class="guarantee-badge">
+        <span class="guarantee-icon">🛡️</span>
+        <div>
+          <div style="font-weight:600;color:var(--gold);">30-Day Money-Back Guarantee</div>
+          <div style="font-size:0.8rem;">Not satisfied? Get a full refund, no questions asked.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-strip reveal">
+      <div class="trust-item"><span class="trust-icon">🔒</span> SSL Secured Payments</div>
+      <div class="trust-item"><span class="trust-icon">💳</span> All Major Cards Accepted</div>
+      <div class="trust-item"><span class="trust-icon">🔄</span> Cancel Anytime</div>
+      <div class="trust-item"><span class="trust-icon">📧</span> 24/7 Support</div>
+      <div class="trust-item"><span class="trust-icon">⚡</span> Instant Access</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section" style="background:var(--dark);padding-top:2rem;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Full Comparison</span>
+      <h2>Plan <span class="gradient-text">Features</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="table-wrapper reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Basic</th>
+            <th>Standard</th>
+            <th style="color:var(--gold)">Premium ⭐</th>
+            <th>Elite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Content Library</td><td>50+</td><td>200+</td><td>500+</td><td>500+</td></tr>
+          <tr><td>Community Access</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Private Channels</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Live Webinars / mo</td><td class="cross">—</td><td>2</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Support Response</td><td>72h</td><td>24h</td><td>4h</td><td>1h</td></tr>
+          <tr><td>Templates</td><td>10</td><td>50</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Downloads & Tools</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>1-on-1 Consultation</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td>Monthly (1h)</td></tr>
+          <tr><td>Personalized Roadmap</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr><td>Partner Discounts</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td>30%+</td></tr>
+          <tr><td>Annual Summit</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr><td>Dedicated Account Manager</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr>
+            <td>Price / month</td>
+            <td>$9</td>
+            <td>$29</td>
+            <td style="color:var(--gold);font-weight:600;">$79</td>
+            <td>$149</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><a href="login.html?plan=basic" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.6rem 1rem;">Get Basic</a></td>
+            <td><a href="login.html?plan=standard" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.6rem 1rem;">Get Standard</a></td>
+            <td><a href="login.html?plan=premium" class="btn btn-primary" style="font-size:0.8rem;padding:0.6rem 1rem;">Get Premium</a></td>
+            <td><a href="login.html?plan=elite" class="btn btn-gold-outline" style="font-size:0.8rem;padding:0.6rem 1rem;">Get Elite</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">Start Today</span>
+    <h2>Ready to <span class="gradient-text">Elevate</span> Your Life?</h2>
+    <p>Join 12,000+ members. Start your free trial today — no credit card required.</p>
+    <div class="cta-btns">
+      <a href="login.html" class="btn btn-primary btn-lg">Start Free Trial →</a>
+      <a href="features.html" class="btn btn-outline btn-lg">Explore Features</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Nexus<span style="color:var(--gold)">◆</span></div>
+        <p>The world's most exclusive membership platform.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">◎</a>
+          <a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="plans.html">Pricing</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="login.html">Sign In</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html#team">Our Team</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nexus Elite. All rights reserved.</p>
+      <p>Crafted with ◆ for the ambitious.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span class="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

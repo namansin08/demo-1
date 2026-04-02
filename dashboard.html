@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Nexus Elite</title>
+  <meta name="description" content="Your Nexus Elite member dashboard — access exclusive content, manage your membership, and track your growth." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--black); }
+    .dash-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 200;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--white-10);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      justify-content: space-between;
+    }
+    .dash-header-logo { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; }
+    .dash-header-right { display: flex; align-items: center; gap: 1rem; }
+    .user-avatar-sm {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.8rem; color: var(--black);
+      cursor: pointer;
+    }
+    .content-locked {
+      position: relative;
+      overflow: hidden;
+    }
+    .content-locked::after {
+      content: '🔒 Upgrade to unlock';
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--white-80);
+      backdrop-filter: blur(4px);
+    }
+    .progress-bar-wrap { background: var(--dark-4); border-radius: 50px; height: 6px; margin-top: 0.5rem; }
+    .progress-bar { height: 6px; border-radius: 50px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); }
+    .notification-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; right: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- DASHBOARD HEADER -->
+<header class="dash-header">
+  <a href="index.html" class="dash-header-logo">Nexus<span style="color:var(--gold)">◆</span></a>
+  <div class="dash-header-right">
+    <span style="font-size:0.85rem;color:var(--white-50);" class="dash-user-name">Loading...</span>
+    <span class="badge-plan dash-user-plan">Premium</span>
+    <div class="user-avatar-sm" title="Profile">U</div>
+  </div>
+</header>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav class="sidebar-menu">
+      <div class="sidebar-item active" data-panel="panelOverview">
+        <span class="sidebar-item-icon">🏠</span> Overview
+      </div>
+      <div class="sidebar-item" data-panel="panelContent">
+        <span class="sidebar-item-icon">📚</span> Content Library
+      </div>
+      <div class="sidebar-item" data-panel="panelWebinars">
+        <span class="sidebar-item-icon">🎥</span> Webinars
+      </div>
+      <div class="sidebar-item" data-panel="panelCommunity">
+        <span class="sidebar-item-icon">👥</span> Community
+      </div>
+      <div class="sidebar-item" data-panel="panelProfile">
+        <span class="sidebar-item-icon">👤</span> My Profile
+      </div>
+      <div class="sidebar-item" data-panel="panelUpgrade">
+        <span class="sidebar-item-icon">⭐</span> Upgrade Plan
+      </div>
+      <div class="sidebar-item" id="logoutBtn" style="margin-top:auto;color:var(--white-50);">
+        <span class="sidebar-item-icon">🚪</span> Log Out
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- OVERVIEW PANEL -->
+    <div class="dash-panel active" id="panelOverview">
+      <div class="dashboard-welcome">
+        <h2>Good day, <span class="dash-user-name gold-text">Member</span> 👋</h2>
+        <p class="dash-user-email" style="color:var(--white-50);font-size:0.85rem;"></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-icon">📚</div>
+          <div class="stat-card-value">12</div>
+          <div class="stat-card-label">Resources Viewed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🎥</div>
+          <div class="stat-card-value">4</div>
+          <div class="stat-card-label">Webinars Attended</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">⭐</div>
+          <div class="stat-card-value dash-user-plan">—</div>
+          <div class="stat-card-label">Current Plan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📅</div>
+          <div class="stat-card-value dash-joined" style="font-size:1rem;">—</div>
+          <div class="stat-card-label">Member Since</div>
+        </div>
+      </div>
+
+      <!-- Recent Content -->
+      <h3 style="margin-bottom:1.5rem;font-size:1.2rem;">Continue Learning</h3>
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="content-thumb">📈</div>
+          <div class="content-info">
+            <div class="content-title">Growth Strategy Masterclass</div>
+            <div class="content-meta">Module 3 of 8 · 45 min left</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:40%"></div></div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">💡</div>
+          <div class="content-info">
+            <div class="content-title">High-Ticket Sales Blueprint</div>
+            <div class="content-meta">Not started · 2h 10min</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">🧠</div>
+          <div class="content-info">
+            <div class="content-title">Peak Performance Psychology</div>
+            <div class="content-meta">Module 5 of 5 · Completed</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb">🌐</div>
+          <div class="content-info">
+            <div class="content-title">Building a Global Network</div>
+            <div class="content-meta">Module 1 of 6 · 10% done</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:10%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Webinar -->
+      <h3 style="margin:2rem 0 1.5rem;font-size:1.2rem;">Upcoming Webinar</h3>
+      <div class="glass-card" style="padding:1.5rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
+        <div style="font-size:2.5rem;">🎥</div>
+        <div style="flex:1;">
+          <div style="font-weight:600;margin-bottom:0.3rem;">Scaling Your Business to 7-Figures</div>
+          <div style="font-size:0.85rem;color:var(--white-50);">Tuesday, April 8 · 3:00 PM EST · With Sarah Reynolds</div>
+          <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--gold);">● Live in 7 days</div>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('You are registered! See you there 🎉')">Register Now</button>
+      </div>
+    </div>
+
+    <!-- CONTENT PANEL -->
+    <div class="dash-panel" id="panelContent">
+      <h2 style="font-family:var(--font-serif);margin-bottom:0.5rem;">Content <span class="gradient-text">Library</span></h2>
+      <p style="color:var(--white-50);font-size:0.9rem;margin-bottom:2rem;">Your plan unlocks access to curated, expert-crafted resources.</p>
+
+      <div style="display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" style="font-size:0.85rem;padding:0.6rem 1.2rem;">All</button>
+        <button class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Masterclasses</button>
+        <button class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Templates</button>
+        <button class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Guides</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="content-card"><div class="content-thumb">📈</div><div class="content-info"><div class="content-title">Growth Strategy Masterclass</div><div class="content-meta">Video · 8 modules · 4h 20min</div></div></div>
+        <div class="content-card"><div class="content-thumb">💰</div><div class="content-info"><div class="content-title">High-Ticket Sales Blueprint</div><div class="content-meta">Video · 6 modules · 2h 10min</div></div></div>
+        <div class="content-card"><div class="content-thumb">🧠</div><div class="content-info"><div class="content-title">Peak Performance Psychology</div><div class="content-meta">Audio · 5 modules · 3h 00min</div></div></div>
+        <div class="content-card"><div class="content-thumb">🌐</div><div class="content-info"><div class="content-title">Building a Global Network</div><div class="content-meta">Video · 6 modules · 5h 30min</div></div></div>
+        <div class="content-card"><div class="content-thumb">✍️</div><div class="content-info"><div class="content-title">The Authority Content System</div><div class="content-meta">Guide · PDF · 85 pages</div></div></div>
+        <div class="content-card"><div class="content-thumb">🔧</div><div class="content-info"><div class="content-title">Productivity System Templates</div><div class="content-meta">Template · 12 files</div></div></div>
+        <div class="content-card content-locked"><div class="content-thumb">💎</div><div class="content-info"><div class="content-title">Elite Negotiation Tactics</div><div class="content-meta">Video · Premium+</div></div></div>
+        <div class="content-card content-locked"><div class="content-thumb">🚀</div><div class="content-info"><div class="content-title">Fundraising Masterclass</div><div class="content-meta">Video · Elite</div></div></div>
+      </div>
+    </div>
+
+    <!-- WEBINARS PANEL -->
+    <div class="dash-panel" id="panelWebinars">
+      <h2 style="font-family:var(--font-serif);margin-bottom:0.5rem;">Live <span class="gradient-text">Webinars</span></h2>
+      <p style="color:var(--white-50);font-size:0.9rem;margin-bottom:2rem;">Interactive sessions with industry experts. Ask questions in real time.</p>
+
+      <h4 style="color:var(--gold);margin-bottom:1rem;font-family:var(--font-sans);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Upcoming</h4>
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;">
+        <div class="glass-card" style="padding:1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <div style="width:50px;height:50px;background:var(--dark-3);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🎥</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;">Scaling Your Business to 7-Figures</div>
+            <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.2rem;">April 8 · 3:00 PM EST · Sarah Reynolds</div>
+          </div>
+          <button class="btn btn-primary" style="font-size:0.85rem;padding:0.6rem 1.2rem;" onclick="showToast('Registered! See you there 🎉')">Register</button>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <div style="width:50px;height:50px;background:var(--dark-3);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">💰</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;">The Art of High-Ticket Selling</div>
+            <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.2rem;">April 15 · 2:00 PM EST · Marcus Kim</div>
+          </div>
+          <button class="btn btn-primary" style="font-size:0.85rem;padding:0.6rem 1.2rem;" onclick="showToast('Registered! See you there 🎉')">Register</button>
+        </div>
+      </div>
+
+      <h4 style="color:var(--gold);margin-bottom:1rem;font-family:var(--font-sans);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Past Replays</h4>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="glass-card" style="padding:1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <div style="width:50px;height:50px;background:var(--dark-3);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">▶</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;">Building Your Personal Brand Online</div>
+            <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.2rem;">March 25 · 1h 12min · 847 watched</div>
+          </div>
+          <button class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;" onclick="showToast('Opening replay... 📹')">Watch Replay</button>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <div style="width:50px;height:50px;background:var(--dark-3);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">▶</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;">Q1 Review: What's Working in 2024</div>
+            <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.2rem;">March 18 · 58min · 1,204 watched</div>
+          </div>
+          <button class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;" onclick="showToast('Opening replay... 📹')">Watch Replay</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY PANEL -->
+    <div class="dash-panel" id="panelCommunity">
+      <h2 style="font-family:var(--font-serif);margin-bottom:0.5rem;">The <span class="gradient-text">Community</span></h2>
+      <p style="color:var(--white-50);font-size:0.9rem;margin-bottom:2rem;">Connect, collaborate, and grow with 12,000+ high-achievers.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2rem;">
+        <div class="glass-card" style="padding:1.5rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+          <div style="font-weight:600;margin-bottom:0.3rem;">General Discussion</div>
+          <div style="font-size:0.8rem;color:var(--white-50);">1,247 posts this week</div>
+          <button class="btn btn-gold-outline" style="margin-top:1rem;font-size:0.85rem;padding:0.5rem 1rem;" onclick="showToast('Opening forum... 💬')">Join Discussion</button>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🤝</div>
+          <div style="font-weight:600;margin-bottom:0.3rem;">Accountability Partners</div>
+          <div style="font-size:0.8rem;color:var(--white-50);">Find your accountability buddy</div>
+          <button class="btn btn-gold-outline" style="margin-top:1rem;font-size:0.85rem;padding:0.5rem 1rem;" onclick="showToast('Finding matches... 🤝')">Find Partner</button>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">#</div>
+          <div style="font-weight:600;margin-bottom:0.3rem;">Private Channels</div>
+          <div style="font-size:0.8rem;color:var(--white-50);">Premium & Elite members</div>
+          <button class="btn btn-gold-outline" style="margin-top:1rem;font-size:0.85rem;padding:0.5rem 1rem;" onclick="showToast('Opening channels... ✨')">View Channels</button>
+        </div>
+      </div>
+
+      <h4 style="color:var(--gold);margin-bottom:1rem;font-family:var(--font-sans);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Recent Activity</h4>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="glass-card" style="padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+          <div class="author-avatar" style="width:36px;height:36px;font-size:0.8rem;">SR</div>
+          <div><span style="font-weight:600;font-size:0.9rem;">Sarah R.</span><span style="color:var(--white-50);font-size:0.85rem;"> posted in </span><span style="color:var(--gold);font-size:0.85rem;">General Discussion</span>
+          <div style="font-size:0.8rem;color:var(--white-50);">"Just hit my first $10K month! Here's exactly what worked..."</div></div>
+        </div>
+        <div class="glass-card" style="padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+          <div class="author-avatar" style="width:36px;height:36px;font-size:0.8rem;background:linear-gradient(135deg,#6B8FE8,#4466CC);">MK</div>
+          <div><span style="font-weight:600;font-size:0.9rem;">Marcus K.</span><span style="color:var(--white-50);font-size:0.85rem;"> shared a </span><span style="color:var(--gold);font-size:0.85rem;">resource</span>
+          <div style="font-size:0.8rem;color:var(--white-50);">"The cold email template that got me 3 Fortune 500 clients"</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PANEL -->
+    <div class="dash-panel" id="panelProfile">
+      <h2 style="font-family:var(--font-serif);margin-bottom:2rem;">My <span class="gradient-text">Profile</span></h2>
+      <div class="glass-card" style="padding:2rem;max-width:560px;">
+        <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap;">
+          <div class="user-avatar-sm" style="width:72px;height:72px;font-size:1.8rem;">U</div>
+          <div>
+            <h3 class="dash-user-name" style="font-family:var(--font-sans);font-size:1.2rem;margin-bottom:0.25rem;"></h3>
+            <p class="dash-user-email" style="font-size:0.9rem;color:var(--white-50);"></p>
+            <span class="badge-plan dash-user-plan" style="margin-top:0.5rem;display:inline-block;"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input dash-user-name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input dash-user-email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Member Since</label>
+          <input type="text" class="form-input dash-joined" disabled style="opacity:0.6;" />
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Profile saved! ✨')">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- UPGRADE PANEL -->
+    <div class="dash-panel" id="panelUpgrade">
+      <h2 style="font-family:var(--font-serif);margin-bottom:0.5rem;">Manage <span class="gradient-text">Your Plan</span></h2>
+      <p style="color:var(--white-50);font-size:0.9rem;margin-bottom:2rem;">Upgrade or downgrade your membership at any time. Changes take effect immediately.</p>
+
+      <div class="glass-card" style="padding:2rem;max-width:480px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-size:0.8rem;color:var(--white-50);text-transform:uppercase;letter-spacing:0.1em;">Current Plan</div>
+            <div style="font-family:var(--font-serif);font-size:1.5rem;color:var(--gold);" class="dash-user-plan"></div>
+          </div>
+          <div class="badge-plan dash-user-plan"></div>
+        </div>
+        <form id="upgradeForm">
+          <div class="form-group">
+            <label class="form-label">Change Plan</label>
+            <select class="form-input form-select" name="newPlan">
+              <option value="basic">Basic — $9/month</option>
+              <option value="standard">Standard — $29/month</option>
+              <option value="premium">Premium — $79/month ⭐ Most Popular</option>
+              <option value="elite">Elite — $149/month</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Update Plan →</button>
+        </form>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--white-10);">
+          <p style="font-size:0.85rem;color:var(--white-50);">Need to cancel? <a href="#" style="color:var(--gold);" onclick="event.preventDefault();showToast('Cancellation email sent. We\'re sorry to see you go!')">Cancel membership</a></p>
+        </div>
+      </div>
+
+      <!-- Plan Cards Teaser -->
+      <h3 style="margin:2.5rem 0 1.5rem;font-size:1.1rem;">Compare Plans</h3>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <div class="glass-card" style="padding:1.5rem;min-width:180px;text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:0.5rem;">Basic</div>
+          <div style="font-size:1.5rem;color:var(--gold);font-family:var(--font-serif);">$9<span style="font-size:0.8rem;color:var(--white-50);">/mo</span></div>
+          <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.3rem;">50+ resources</div>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;min-width:180px;text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:0.5rem;">Standard</div>
+          <div style="font-size:1.5rem;color:var(--gold);font-family:var(--font-serif);">$29<span style="font-size:0.8rem;color:var(--white-50);">/mo</span></div>
+          <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.3rem;">200+ resources</div>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;min-width:180px;text-align:center;border-color:rgba(201,168,76,0.4);">
+          <div style="font-family:var(--font-serif);font-size:1.1rem;color:var(--gold);margin-bottom:0.5rem;">⭐ Premium</div>
+          <div style="font-size:1.5rem;color:var(--gold);font-family:var(--font-serif);">$79<span style="font-size:0.8rem;color:var(--white-50);">/mo</span></div>
+          <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.3rem;">500+ resources + VIP</div>
+        </div>
+        <div class="glass-card" style="padding:1.5rem;min-width:180px;text-align:center;">
+          <div style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:0.5rem;">Elite</div>
+          <div style="font-size:1.5rem;color:var(--gold);font-family:var(--font-serif);">$149<span style="font-size:0.8rem;color:var(--white-50);">/mo</span></div>
+          <div style="font-size:0.8rem;color:var(--white-50);margin-top:0.3rem;">+ 1-on-1 coaching</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"><span class="toast-icon">✨</span><span class="toast-msg"></span></div>
+<script src="js/main.js"></script>
+<script>
+  // Set initials in avatar
+  const u = JSON.parse(localStorage.getItem('nexus_user') || 'null');
+  if (u) {
+    const initials = u.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+    document.querySelectorAll('.user-avatar-sm').forEach(el => el.textContent = initials);
+  }
+</script>
+</body>
+</html>
